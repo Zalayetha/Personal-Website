@@ -61,17 +61,14 @@ export interface ProjectDocumentation {
   featured?: boolean;
 }
 
-export type ProjectCategory = "professional" | "personal";
-
 export interface Project {
-  category: ProjectCategory;
   documentation?: ProjectDocumentation[];
   title: string;
   slug: string;
   tagline: string;
   summary: string;
   image?: string;
-  iconName?: "FingerprintPattern" | "ChartScatter" | "VoiceWave" | "Utensils";
+  iconName?: "VoiceWave";
   screenshots?: string;
   techStack: string[];
   features: string[];
@@ -254,7 +251,6 @@ export const skillGroups: SkillCategory[] = [
 export const projects: Project[] = [
   {
     title: "C3ARBON ONE",
-    category: "professional",
     slug: "c3arbon",
     documentation: [
       {
@@ -327,7 +323,6 @@ export const projects: Project[] = [
   },
   {
     title: "Student Budi Luhur",
-    category: "professional",
     slug: "student-budi-luhur",
     tagline: "Academic companion app for university students",
     summary: `
@@ -376,7 +371,6 @@ export const projects: Project[] = [
   },
   {
     title: "Employee Budi Luhur",
-    category: "professional",
     slug: "employee-budi-luhur",
     tagline: "Employee management for university staff",
     summary: `
@@ -422,7 +416,6 @@ export const projects: Project[] = [
   },
   {
     title: "Dyslexia Early Detection",
-    category: "professional",
     slug: "dyslexia-early-detection",
     documentation: [
       {
@@ -482,200 +475,6 @@ export const projects: Project[] = [
       "Real-time session progress and completion tracking",
     ],
     links: {},
-  },
-  {
-    title: "SisaKu",
-    category: "personal",
-    slug: "sisaku",
-    documentation: [
-      {
-        title: "Nightly morning brief",
-        image: "/assets/sisaku-morning-brief.png",
-        featured: true,
-        caption:
-          "Sent at 22:00 per outlet: yesterday's waste in Rupiah, kg and CO₂e, spikes with causes, and tomorrow's prep with approval flags. Bahasa Indonesia, simulated outlet.",
-      },
-      {
-        title: "Copilot data answer",
-        image: "/assets/sisaku-copilot-chart.png",
-        caption:
-          "A manager asks for March waste; the Copilot queries kitchen-mcp and draws the chart in-process.",
-      },
-      {
-        title: "Tracing in Anvia Lens",
-        image: "/assets/sisaku-lens-overview.png",
-        caption:
-          "Every LLM and tool call is traced in a self-hosted Anvia Lens: 221 traces and 2.3M tokens over 30 days for $0.29, with a 0.0% error rate.",
-      },
-    ],
-    tagline: "AI copilot that tells kitchens how much to cook",
-    summary: `
-      Commercial kitchens in Indonesia set tomorrow's prep by gut
-      feel, and the over-prep ends up in the bin. Indonesia wastes
-      23–48 million tons of food a year, worth Rp 213–551 trillion
-      (4–5% of GDP, Bappenas), and hotels, restaurants and caterers
-      are the second-largest source.
-
-      SisaKu is a solo personal product that tells a kitchen how much
-      to cook tomorrow, explains why, and waits for a person's OK. It
-      lives in Telegram: staff send a photo of the waste, a nightly
-      pipeline writes the morning brief, and managers ask questions
-      that are answered from the data with numbers and a chart.
-
-      It is a working prototype running on simulated data for two
-      outlets.
-    `,
-    impact: `
-      I built the whole system as a TypeScript monorepo: a nightly
-      pipeline on BullMQ (ingest, analyze, forecast, recommend,
-      report) that runs at 22:00 per outlet, and a Kitchen Copilot
-      agent on Telegram that logs waste and answers data questions.
-      Agents reach kitchen data only through two MCP servers I built,
-      kitchen-mcp and impact-mcp, and reference knowledge through RAG
-      on Qdrant. Every LLM and tool call is traced in Anvia Lens, and
-      everything is deployed on a Google Cloud VM.
-
-      The evals run on the simulated data. The forecast has 27.6%
-      less error than cooking the same as last week, against a 15%
-      target. 20/20 reports use only real numbers, 90% of the AI's
-      claims are supported by the data, and 16/16 attempts to trick
-      the AI failed. A full nightly run costs about $0.004 per outlet in
-      AI calls, because most of the pipeline is fixed code.
-    `,
-    iveLearned: `
-      Through this project, I learned where to draw the line between
-      AI judgment and fixed code: the AI explains spikes, adjusts for
-      holidays and picks tools, while code does the forecast baseline,
-      the Rupiah and CO₂e math, and re-checks every number before a
-      report is sent.
-
-      I also learned to treat evals as the gate for every prompt
-      change, including calibrating an LLM judge against hand-labelled
-      cases, and to design human approval gates so an agent never
-      saves, approves or submits anything without a person's tap.
-    `,
-    iconName: "Utensils",
-    techStack: [
-      "TypeScript",
-      "Anvia SDK",
-      "MCP",
-      "Hono",
-      "BullMQ",
-      "PostgreSQL",
-      "Drizzle",
-      "Qdrant",
-      "Redis",
-      "Telegram",
-      "Anvia Lens",
-      "Vitest",
-      "Playwright",
-      "Google Cloud Platform",
-    ],
-    features: [
-      "Nightly prep forecast per item with an approval gate",
-      "Waste spike detection with agent-investigated causes",
-      "Telegram copilot for waste photos and data questions",
-      "Rupiah and CO₂e waste impact with cited sources",
-    ],
-    links: {
-      github: "https://github.com/Zalayetha/SisaKu",
-    },
-  },
-  {
-    title: "E-KTP Verification System",
-    category: "personal",
-    slug: "ektp-verification",
-    tagline: "OCR-based identity card verification",
-    summary: `
-      A mobile-based system designed to automate the verification
-      and validation of Indonesian E-KTP (identity cards), improving
-      the efficiency and accuracy of manual identity checking
-      processes.
-
-      This was my thesis project, developed as part of research work
-      combining mobile development, machine learning, and backend
-      engineering to build an end-to-end verification pipeline.
-    `,
-    impact: `
-      I developed a custom Convolutional Neural Network (CNN)
-      model for E-KTP classification and verification, achieving 80%
-      accuracy and 87.5% precision in detecting valid identity card
-      images. The model was deployed using a Flask-based REST
-      API to enable server-side inference and seamless integration
-      with mobile clients.
-
-      The system was fully integrated with Supabase and
-      PostgreSQL for secure authentication and structured data
-      storage. I also built the Flutter mobile application that
-      communicates with the backend, forming a complete end-to-end verification workflow.
-    `,
-    iveLearned: `
-      Through this project, I gained deep experience in machine
-      learning model development, API deployment, and full-stack
-      system integration across mobile, backend, and AI
-      components.
-    `,
-    iconName: "FingerprintPattern",
-    techStack: ["Flutter", "Dart", "Python", "TensorFlow", "Flask", "Supabase", "PostgreSQL"],
-    features: [
-      "OCR text extraction from E-KTP",
-      "Face verification using CNN",
-      "Data validation and verification",
-    ],
-    links: {
-      github: "https://github.com/Zalayetha/verif-ktp",
-    },
-    screenshots: "/assets/ektp-verification-system-poster.png",
-  },
-  {
-    title: "Santana",
-    category: "personal",
-    slug: "santana",
-    tagline: "Disaster text classification with ML",
-    summary: `
-      A mobile and machine learning system that classifies disaster-related text and extracts key information such as disaster type,
-      location, impact, and time using NLP techniques.
-
-      This was a group college project, developed as part of
-      research work at Badan Nasional Penanggulangan Bencana
-      (BNPB).
-
-      The system was designed to automate disaster information
-      extraction using Natural Language Processing (NLP), improving
-      structured understanding of unstructured text data.
-
-      It provides classification and entity extraction using Named
-      Entity Recognition (NER) and Indonesian NER (INER), supported
-      by a custom-built NLP model.
-    `,
-    impact: `
-      I developed a REST API using Flask to serve the machine
-      learning model and enable communication between the mobile
-      application and backend system. I also contributed to building
-      an interactive Streamlit dashboard to visualize the NLP pipeline
-      and model processing flow.
-
-      The system delivered an end-to-end workflow combining
-      mobile app, NLP model, backend API, and visualization
-      dashboard, demonstrating how AI can be applied to real-world
-      disaster information processing.
-    `,
-    iveLearned: `
-      Through this project, I gained experience in NLP model
-      development, backend API design, system integration, and
-      building explainable AI workflows using visualization tools.
-    `,
-    iconName: "ChartScatter",
-    techStack: ["Flutter", "Dart", "Python", "Streamlit", "Flask"],
-    features: [
-      "Disaster text classification",
-      "Natural language processing",
-      "Disaster attribute identification",
-    ],
-    links: {
-      github: "https://github.com/Zalayetha/SANTANA",
-    },
-    screenshots: "/assets/santana-poster.png",
   },
 ];
 
